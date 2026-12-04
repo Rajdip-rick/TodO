@@ -1,0 +1,133 @@
+  <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A cheerful, simple to-do list to help you make today count."
+    />
+    <meta name="theme-color" content="#fff9ed" />
+    <title>Black Eye — To-do list</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Task navigation">
+        <a class="brand" href="#" aria-label="Black Eye home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>Black Eye</span>
+        </a>
+
+        <p class="sidebar-label">YOUR SPACE</p>
+        <nav class="filter-nav" aria-label="Filter tasks">
+          <button class="nav-item is-active" type="button" data-filter="all" aria-pressed="true">
+            <span class="nav-icon" aria-hidden="true">▦</span>
+            <span>All tasks</span>
+            <span class="nav-count" id="all-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="active" aria-pressed="false">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span>In progress</span>
+            <span class="nav-count" id="active-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="completed" aria-pressed="false">
+            <span class="nav-icon" aria-hidden="true">✓</span>
+            <span>Completed</span>
+            <span class="nav-count" id="completed-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-sparkle" aria-hidden="true">✦</span>
+          <p>Small steps still move you forward.</p>
+          <span class="note-caption">YOU'RE DOING GREAT</span>
+        </div>
+        <p class="sidebar-footer">A little progress, every day.</p>
+      </aside>
+
+      <section class="main-content" aria-labelledby="page-title">
+        <header class="topbar">
+          <p class="date-label" id="today-label"></p>
+          <span class="topbar-tag"><span aria-hidden="true">●</span> MAKE TODAY COUNT</span>
+        </header>
+
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR DAILY DASHBOARD</p>
+            <h1 id="page-title">Hello, go-getter <span aria-hidden="true">✦</span></h1>
+            <p class="welcome-copy">A fresh day is full of possibilities. Let's make it count.</p>
+          </div>
+          <div class="progress-card" aria-live="polite">
+            <div class="progress-ring" id="progress-ring">
+              <span id="progress-value">0%</span>
+            </div>
+            <div>
+              <p class="progress-title">Daily progress</p>
+              <p class="progress-caption" id="progress-caption">Let’s get started!</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="task-panel" aria-labelledby="tasks-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR LIST</p>
+              <h2 id="tasks-heading">Today's tasks <span aria-hidden="true">🌼</span></h2>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search tasks</span>
+              <input id="search-input" type="search" placeholder="Find a task..." autocomplete="off" />
+            </label>
+          </div>
+
+          <form class="add-task-form" id="task-form">
+            <label class="sr-only" for="task-input">What do you need to do?</label>
+            <span class="add-icon" aria-hidden="true">＋</span>
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              maxlength="120"
+              placeholder="What needs to get done?"
+              required
+            />
+            <label class="sr-only" for="category-input">Task category</label>
+            <select id="category-input" name="category" aria-label="Task category">
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Wellbeing">Wellbeing</option>
+            </select>
+            <button class="add-button" type="submit">Add task <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+          <div class="list-toolbar">
+            <p id="list-summary">Your list is looking fresh.</p>
+            <button class="text-button" id="clear-completed" type="button" hidden>Clear completed</button>
+          </div>
+
+          <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals"></ul>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-illustration" aria-hidden="true">☀</span>
+            <h3 id="empty-title">Nothing on your list yet</h3>
+            <p id="empty-copy">Add a task above and turn it into a little win.</p>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <span>Made for your next little win <span aria-hidden="true">♥</span></span>
+          <span id="footer-count">0 tasks left</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
